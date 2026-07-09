@@ -33,3 +33,5 @@ Thumbs.db
 # Python bytecode (from the packaging helper scripts)
 __pycache__/
 *.pyc
+
+**node_modules**
