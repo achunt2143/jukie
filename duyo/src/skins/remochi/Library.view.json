@@ -1,0 +1,49 @@
+{
+  "name": "Jukie.Remochi.Library",
+  "kind": "duyo.Control",
+  "components": [
+    {
+      "kind": "remochi.Header",
+      "content": "My Library"
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "kind": "remochi.List",
+      "components": [
+        {
+          "kind": "remochi.ListItem",
+          "name": "songs",
+          "content": "Songs",
+          "onSelect": "open"
+        },
+        {
+          "kind": "remochi.ListItem",
+          "name": "artists",
+          "content": "Artists",
+          "onSelect": "open"
+        },
+        {
+          "kind": "remochi.ListItem",
+          "name": "albums",
+          "content": "Albums",
+          "onSelect": "open"
+        },
+        {
+          "kind": "remochi.ListItem",
+          "name": "genres",
+          "content": "Genres",
+          "onSelect": "open"
+        },
+        {
+          "kind": "remochi.ListItem",
+          "name": "playlists",
+          "content": "Playlists",
+          "onSelect": "open"
+        }
+      ]
+    }
+  ]
+}

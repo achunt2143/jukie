@@ -1,0 +1,101 @@
+{
+  "name": "Jukie.Remochi.Search",
+  "kind": "duyo.Control",
+  "published": {
+    "query": ""
+  },
+  "components": [
+    {
+      "kind": "jukie.PageHeader",
+      "title": "Search",
+      "onMenu": "menu"
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "classes": "jukie-search-box",
+      "components": [
+        {
+          "kind": "remochi.Input",
+          "type": "search",
+          "placeholder": "Search Apple Music… (press Enter)",
+          "width": "100%",
+          "oninput": "typed",
+          "onenter": "run"
+        }
+      ]
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "name": "busy",
+      "classes": "jukie-busy",
+      "showing": false,
+      "components": [
+        {
+          "kind": "remochi.Spinner",
+          "active": true,
+          "styleType": "dark",
+          "size": "normal"
+        }
+      ]
+    },
+    {
+      "name": "artistsSection",
+      "showing": false,
+      "components": [
+        {
+          "kind": "remochi.Subheader",
+          "content": "Artists"
+        },
+        {
+          "kind": "jukie.EntityList",
+          "name": "artists",
+          "round": true,
+          "fallback": "person",
+          "onOpen": "openArtist"
+        }
+      ]
+    },
+    {
+      "name": "albumsSection",
+      "showing": false,
+      "components": [
+        {
+          "kind": "remochi.Subheader",
+          "content": "Albums"
+        },
+        {
+          "kind": "jukie.EntityList",
+          "name": "albums",
+          "fallback": "album",
+          "onOpen": "openAlbum"
+        }
+      ]
+    },
+    {
+      "name": "songsSection",
+      "showing": false,
+      "components": [
+        {
+          "kind": "remochi.Subheader",
+          "content": "Songs"
+        },
+        {
+          "kind": "jukie.TrackList",
+          "name": "songs"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "name": "none",
+      "classes": "jukie-no-results",
+      "showing": false
+    }
+  ]
+}

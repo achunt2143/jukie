@@ -1,0 +1,17 @@
+{
+  "name": "Jukie.Remochi.BackBar",
+  "kind": "duyo.Control",
+  "classes": "jukie-back",
+  "handlers": {
+    "ontap": "back"
+  },
+  "components": [
+    {
+      "kind": "remochi.Button",
+      "content": "Back",
+      "attributes": {
+        "aria-label": "Back"
+      }
+    }
+  ]
+}

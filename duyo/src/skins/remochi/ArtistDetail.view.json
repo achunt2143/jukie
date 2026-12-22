@@ -1,0 +1,42 @@
+{
+  "name": "Jukie.Remochi.ArtistDetail",
+  "kind": "duyo.Control",
+  "published": {
+    "itemId": ""
+  },
+  "components": [
+    {
+      "name": "busy",
+      "classes": "jukie-busy jukie-busy-large",
+      "components": [
+        {
+          "kind": "remochi.Spinner",
+          "active": true,
+          "styleType": "dark",
+          "size": "large"
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "showing": false,
+      "components": [
+        {
+          "kind": "jukie.DetailHero",
+          "name": "hero",
+          "fallback": "person"
+        },
+        {
+          "kind": "remochi.NubbinDivider",
+          "nubbin": "up"
+        },
+        {
+          "kind": "jukie.EntityList",
+          "name": "albums",
+          "fallback": "album",
+          "onOpen": "opened"
+        }
+      ]
+    }
+  ]
+}

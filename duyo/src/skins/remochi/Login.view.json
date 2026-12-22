@@ -1,0 +1,39 @@
+{
+  "name": "Jukie.Remochi.Login",
+  "kind": "duyo.Control",
+  "classes": "jukie-login",
+  "components": [
+    {
+      "kind": "jukie.Icon",
+      "name": "mark",
+      "glyph": "note",
+      "classes": "jukie-tile jukie-tile-accent jukie-tile-xl"
+    },
+    {
+      "classes": "jukie-login-name",
+      "content": "Jukie"
+    },
+    {
+      "classes": "jukie-login-tagline",
+      "content": "An unofficial Apple Music client"
+    },
+    {
+      "tag": "p",
+      "name": "error",
+      "classes": "jukie-login-error",
+      "showing": false
+    },
+    {
+      "kind": "remochi.Button",
+      "variant": "affirmative",
+      "content": "Sign in with Apple Music",
+      "ontap": "signIn",
+      "appearance": "drop"
+    },
+    {
+      "tag": "p",
+      "classes": "jukie-login-note",
+      "content": "Jukie requires an active Apple Music subscription. Your credentials are handled entirely by Apple — Jukie never sees your password."
+    }
+  ]
+}

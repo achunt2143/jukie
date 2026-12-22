@@ -1,0 +1,40 @@
+{
+  "name": "Jukie.Remochi.Playlists",
+  "kind": "duyo.Control",
+  "published": {
+    "query": ""
+  },
+  "components": [
+    {
+      "kind": "jukie.LibraryHeader",
+      "name": "header",
+      "title": "Playlists",
+      "onQuery": "searched",
+      "onMenu": "menu"
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "name": "busy",
+      "classes": "jukie-busy",
+      "showing": false,
+      "components": [
+        {
+          "kind": "remochi.Spinner",
+          "active": true,
+          "styleType": "dark",
+          "size": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "jukie.EntityList",
+      "name": "list",
+      "fallback": "queue",
+      "showing": false,
+      "onOpen": "opened"
+    }
+  ]
+}

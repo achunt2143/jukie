@@ -1,0 +1,33 @@
+{
+  "name": "Jukie.Onyx.Genres",
+  "kind": "duyo.Control",
+  "published": {
+    "query": ""
+  },
+  "components": [
+    {
+      "kind": "jukie.LibraryHeader",
+      "name": "header",
+      "title": "Genres",
+      "onQuery": "searched",
+      "onMenu": "menu"
+    },
+    {
+      "name": "busy",
+      "classes": "jukie-busy",
+      "showing": false,
+      "components": [
+        {
+          "kind": "onyx.Spinner"
+        }
+      ]
+    },
+    {
+      "kind": "jukie.EntityList",
+      "name": "list",
+      "thumbs": false,
+      "showing": false,
+      "onOpen": "opened"
+    }
+  ]
+}

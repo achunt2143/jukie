@@ -1,0 +1,27 @@
+{
+  "name": "Jukie.Remochi.Shell",
+  "kind": "duyo.Control",
+  "published": { "skin": "remochi" },
+  "handlers": {
+    "onOpenMenu": "openMenu",
+    "onNavigate": "goTo",
+    "onOpenPanel": "openPanel",
+    "onPopPanel": "popPanel"
+  },
+  "components": [
+    {
+      "classes": "jukie-shell",
+      "components": [
+        { "kind": "Jukie.Remochi.Nav", "name": "nav", "tag": "nav", "classes": "jukie-nav" },
+        { "name": "main", "tag": "main", "classes": "jukie-main" },
+        { "kind": "Jukie.Remochi.PlayerBar", "name": "player", "classes": "jukie-player" }
+      ]
+    },
+    {
+      "kind": "remochi.SlidingMenu",
+      "name": "drawer",
+      "position": "left",
+      "components": [{ "kind": "Jukie.Remochi.Nav", "name": "drawerNav", "classes": "jukie-drawer-nav" }]
+    }
+  ]
+}

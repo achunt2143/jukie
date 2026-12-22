@@ -1,0 +1,14 @@
+{
+  "name": "Jukie.Onyx.App",
+  "kind": "duyo.Control",
+  "classes": "onyx jukie-root jukie-skin-onyx",
+  "published": {
+    "skin": "onyx",
+    "mode": ""
+  },
+  "components": [
+    {
+      "name": "stage"
+    }
+  ]
+}

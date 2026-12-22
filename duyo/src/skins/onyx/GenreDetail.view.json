@@ -1,0 +1,34 @@
+{
+  "name": "Jukie.Onyx.GenreDetail",
+  "kind": "duyo.Control",
+  "published": {
+    "itemId": "",
+    "itemName": ""
+  },
+  "components": [
+    {
+      "kind": "onyx.Header",
+      "name": "title",
+      "content": "Genre"
+    },
+    {
+      "name": "busy",
+      "classes": "jukie-busy jukie-busy-large",
+      "components": [
+        {
+          "kind": "onyx.Spinner"
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "showing": false,
+      "components": [
+        {
+          "kind": "jukie.TrackList",
+          "name": "list"
+        }
+      ]
+    }
+  ]
+}

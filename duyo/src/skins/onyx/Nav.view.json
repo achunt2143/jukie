@@ -1,0 +1,89 @@
+{
+  "name": "Jukie.Onyx.Nav",
+  "kind": "duyo.Control",
+  "components": [
+    {
+      "kind": "onyx.Header",
+      "name": "brand",
+      "content": "Jukie"
+    },
+    {
+      "kind": "jukie.NowPlayingTile",
+      "name": "nowPlaying",
+      "showing": false,
+      "ontap": "openNowPlaying"
+    },
+    {
+      "kind": "onyx.DividerDrawer",
+      "caption": "Library",
+      "open": true,
+      "components": [
+        {
+          "kind": "jukie.NavItem",
+          "name": "songs",
+          "content": "Songs",
+          "to": "/library/songs",
+          "sheet": "nav",
+          "frame": 0,
+          "ontap": "go"
+        },
+        {
+          "kind": "jukie.NavItem",
+          "name": "artists",
+          "content": "Artists",
+          "to": "/library/artists",
+          "sheet": "nav",
+          "frame": 1,
+          "ontap": "go"
+        },
+        {
+          "kind": "jukie.NavItem",
+          "name": "albums",
+          "content": "Albums",
+          "to": "/library/albums",
+          "sheet": "nav",
+          "frame": 2,
+          "ontap": "go"
+        }
+      ]
+    },
+    {
+      "kind": "onyx.DividerDrawer",
+      "name": "playlistGroup",
+      "caption": "Playlists",
+      "open": true,
+      "showing": false
+    },
+    {
+      "kind": "onyx.DividerDrawer",
+      "caption": "Discover",
+      "open": true,
+      "components": [
+        {
+          "kind": "jukie.NavItem",
+          "name": "search",
+          "content": "Search",
+          "to": "/search",
+          "image": "search",
+          "ontap": "go"
+        },
+        {
+          "kind": "jukie.NavItem",
+          "name": "playing",
+          "content": "Now Playing",
+          "to": "/now-playing",
+          "glyph": "eq",
+          "ontap": "go"
+        },
+        {
+          "kind": "jukie.NavItem",
+          "name": "settings",
+          "content": "Settings",
+          "to": "/settings",
+          "glyph": "settings",
+          "ontap": "go"
+        }
+      ]
+    }
+  ]
+}

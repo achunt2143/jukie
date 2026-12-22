@@ -1,0 +1,50 @@
+{
+  "name": "Jukie.Remochi.Songs",
+  "kind": "duyo.Control",
+  "published": {
+    "query": ""
+  },
+  "style": "position: relative;",
+  "components": [
+    {
+      "kind": "jukie.LibraryHeader",
+      "name": "header",
+      "title": "Songs",
+      "onQuery": "searched",
+      "onMenu": "menu"
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "name": "busy",
+      "classes": "jukie-busy",
+      "showing": false,
+      "components": [
+        {
+          "kind": "remochi.Spinner",
+          "active": true,
+          "styleType": "dark",
+          "size": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "jukie.EmptyState",
+      "name": "empty",
+      "image": "emptySongs",
+      "showing": false
+    },
+    {
+      "kind": "jukie.TrackList",
+      "name": "list",
+      "grouped": true,
+      "showing": false
+    },
+    {
+      "kind": "jukie.AlphaScroller",
+      "onSelectLetter": "scrollTo"
+    }
+  ]
+}

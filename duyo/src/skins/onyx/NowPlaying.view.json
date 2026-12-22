@@ -1,0 +1,16 @@
+{
+  "name": "Jukie.Onyx.NowPlaying",
+  "kind": "duyo.Control",
+  "components": [
+    {
+      "kind": "jukie.PageHeader",
+      "title": "Now Playing",
+      "appearOn": "narrow",
+      "onMenu": "menu"
+    },
+    {
+      "kind": "jukie.NowPlaying",
+      "name": "playing"
+    }
+  ]
+}

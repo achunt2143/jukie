@@ -1,0 +1,36 @@
+{
+  "name": "Jukie.Onyx.Login",
+  "kind": "duyo.Control",
+  "classes": "jukie-login",
+  "components": [
+    {
+      "classes": "jukie-login-glyph",
+      "content": "🎵"
+    },
+    {
+      "classes": "jukie-hero-title",
+      "content": "Jukie"
+    },
+    {
+      "classes": "jukie-hero-subtitle",
+      "content": "An unofficial Apple Music client"
+    },
+    {
+      "tag": "p",
+      "name": "error",
+      "classes": "jukie-login-error",
+      "showing": false
+    },
+    {
+      "kind": "onyx.Button",
+      "classes": "onyx-affirmative",
+      "content": "Sign in with Apple Music",
+      "ontap": "signIn"
+    },
+    {
+      "tag": "p",
+      "classes": "jukie-login-note",
+      "content": "Jukie requires an active Apple Music subscription. Your credentials are handled entirely by Apple — Jukie never sees your password."
+    }
+  ]
+}

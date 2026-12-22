@@ -1,0 +1,378 @@
+/* Jukie: layout for both views of the app (Remochi, the primary one, and Onyx). */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Remochi sets its font on the ThemeWrapper element only, so what it portals to <body>
+   (Dialog, PopupPanel, Dropdown's menu) falls back to the browser's serif. */
+body {
+  font-family: 'Prelude', 'Mochi Lato', sans-serif;
+}
+
+/* ---- Colours the shared jukie.* widgets use, set by each view of the app --------------- */
+
+/* The Remochi view's colours are in skins/remochi/pyxis.css, with the rest of its look. */
+.jukie-skin-remochi {
+  --jukie-error: var(--mochi-error, #c62828);
+}
+
+.jukie-skin-onyx {
+  --jukie-text: #222;
+  --jukie-muted: #6b6b6b;
+  --jukie-accent: #2a8fd4;
+  --jukie-surface: #d6d6d6;
+  --jukie-border: #b4b4b4;
+  --jukie-error: #c62828;
+  min-height: 100%;
+}
+
+.jukie-root {
+  height: 100%;
+  color: var(--jukie-text);
+}
+
+/* ---- Shell: navigation, content, player ----------------------------------------------- */
+
+.jukie-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "nav  main"
+    "nav  player";
+  height: 100vh;
+  overflow: hidden;
+}
+
+.jukie-nav {
+  grid-area: nav;
+  border-right: 1px solid var(--jukie-border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: 2px;
+}
+
+.jukie-main {
+  grid-area: main;
+  overflow-y: auto;
+  position: relative;
+}
+
+.jukie-drawer-nav {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.jukie-player {
+  grid-area: player;
+  border-top: 1px solid var(--jukie-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px 24px;
+}
+
+.jukie-scrubber {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.jukie-transport {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jukie-transport-end {
+  display: flex;
+  align-items: center;
+}
+
+/* Pieces of the player bar that only a phone needs: wide windows have the sidebar. */
+.jukie-narrow-only {
+  display: none !important;
+}
+
+/* Below this the navigation becomes a drawer and the panels show one at a time. It matches
+   RepanelStack's own narrowFitWidth. */
+@media (max-width: 768px) {
+  .jukie-shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "player";
+  }
+
+  .jukie-nav {
+    display: none;
+  }
+
+  /* Wide: transport, scrubber, shuffle. Narrow: the scrubber on its own line, then shuffle
+     and transport together underneath it. */
+  .jukie-player {
+    padding: 8px 12px;
+    justify-content: center;
+  }
+
+  .jukie-player > .jukie-scrubber {
+    order: 0;
+    flex: 1 1 100%;
+  }
+
+  .jukie-player > .jukie-transport-end {
+    order: 1;
+    gap: 8px;
+  }
+
+  .jukie-player > .jukie-transport {
+    order: 2;
+    gap: 8px;
+  }
+
+  .jukie-narrow-only {
+    display: inline-flex !important;
+  }
+
+  /* Onyx's toolbar buttons are 55px at least; six of them do not fit a small phone in one row. */
+  .jukie-skin-onyx .jukie-player .onyx-button {
+    min-width: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  /* Header/Subheader have no padding or style prop (customClasses only reaches the inner
+     content div, not the outer box that carries the 32px padding), so this is the only way
+     to shrink it for narrow viewports without reimplementing the component. */
+  .mochi-header,
+  .mochi-subheader {
+    padding: 0 16px;
+  }
+}
+
+/* ---- Screens ---------------------------------------------------------------------------- */
+
+.jukie-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.jukie-busy {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.jukie-busy-large {
+  padding: 64px 0;
+}
+
+.jukie-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 20px;
+  padding: 32px;
+}
+
+.jukie-login-glyph {
+  font-size: 64px;
+}
+
+.jukie-login-error {
+  color: var(--jukie-error);
+  max-width: 320px;
+  text-align: center;
+  margin: 0;
+}
+
+.jukie-login-note {
+  opacity: 0.4;
+  font-size: 12px;
+  max-width: 280px;
+  text-align: center;
+  margin: 0;
+}
+
+.jukie-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 32px 16px;
+}
+
+.jukie-search-box {
+  padding: 0 32px 16px;
+}
+
+.jukie-no-results {
+  padding: 0 32px;
+  opacity: 0.5;
+}
+
+.jukie-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--jukie-text);
+  font-size: 14px;
+  padding: 12px 16px 0;
+}
+
+.jukie-panel {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+}
+
+/* ---- The hero of an album, artist or playlist ----------------------------------------------- */
+
+/* Beside its art, or under it when the hero itself is narrow (a panel in a stack is about 320px
+   wide on any screen), so this follows the hero's width and not the window's. */
+.jukie-hero-box {
+  container-type: inline-size;
+}
+
+.jukie-hero-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 32px 16px;
+}
+
+.jukie-hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.jukie-teardrop {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 50% 4% 50% 50%;
+  background: var(--jukie-surface);
+  color: var(--jukie-muted);
+  font-size: 48px;
+}
+
+.jukie-teardrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@container (max-width: 520px) {
+  .jukie-hero-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 24px 16px 16px;
+    text-align: center;
+  }
+
+  .jukie-teardrop {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 8px;
+    font-size: 40px;
+  }
+
+  .jukie-hero-text {
+    width: 100%;
+  }
+}
+
+/* ---- Onyx-only pieces ------------------------------------------------------------------- */
+
+.jukie-rows {
+  display: block;
+}
+
+.jukie-hero-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.jukie-hero-subtitle {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.jukie-range {
+  width: 100%;
+  accent-color: var(--jukie-accent);
+}
+
+/* Onyx navigation and settings rows */
+
+.jukie-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.jukie-nav-icon {
+  display: inline-flex;
+  width: 20px;
+  justify-content: center;
+}
+
+.jukie-nav-active {
+  background: #4a9fe0;
+  color: #fff;
+}
+
+.jukie-now-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.jukie-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jukie-setting-controls {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The drawer a narrow Onyx window slides the navigation into: a modal popup down the left edge. */
+.jukie-onyx-drawer {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0;
+  width: 280px;
+  max-width: 85vw;
+  overflow-y: auto;
+  border-radius: 0;
+  padding: 0;
+}

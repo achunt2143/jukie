@@ -1,0 +1,92 @@
+{
+  "name": "Jukie.Onyx.PlayerBar",
+  "kind": "duyo.Control",
+  "components": [
+    {
+      "classes": "jukie-transport",
+      "components": [
+        {
+          "kind": "onyx.Button",
+          "ontap": "previous",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "image": "prev",
+              "width": 18,
+              "height": 18
+            }
+          ]
+        },
+        {
+          "kind": "onyx.Button",
+          "ontap": "togglePlay",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "name": "playIcon",
+              "sheet": "play"
+            }
+          ]
+        },
+        {
+          "kind": "onyx.Button",
+          "ontap": "next",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "image": "next",
+              "width": 18,
+              "height": 18
+            }
+          ]
+        },
+        {
+          "kind": "onyx.Button",
+          "ontap": "cycleRepeat",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "name": "repeatIcon",
+              "sheet": "repeat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "jukie.Scrubber",
+      "classes": "jukie-scrubber"
+    },
+    {
+      "classes": "jukie-transport-end",
+      "components": [
+        {
+          "kind": "onyx.Button",
+          "name": "nowPlaying",
+          "classes": "jukie-narrow-only",
+          "attributes": {
+            "aria-label": "Now playing"
+          },
+          "ontap": "openNowPlaying",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "glyph": "eq"
+            }
+          ]
+        },
+        {
+          "kind": "onyx.Button",
+          "ontap": "toggleShuffle",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "name": "shuffleIcon",
+              "sheet": "shuffle"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

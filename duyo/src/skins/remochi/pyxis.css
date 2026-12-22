@@ -1,0 +1,733 @@
+/*
+ * The Remochi view in Pyxis's visual identity, as the PIM apps (Notes, Contacts, Tasks) draw it.
+ *
+ * Panes are flat and matte, in three tones: the rail (the sidebar), the stream (a list with
+ * something over it) and the sheet (what is in front). Titles are Mochi Light in capitals, names
+ * are Mochi Bold Oblique, commands are Remochi's capped words, and a ruled ledge runs along the
+ * bottom. No glows, washes or icon tiles in the chrome. Jukie's layout, its player controls and
+ * its teardrop album art are its own.
+ *
+ * The identity values are @pyxis/app-sdk's identity.css (identity.ts is the same list); colours
+ * are Remochi's own tokens, so light and dark follow its theme.
+ *
+ * Remochi's own components keep Remochi's own shapes, as its design doc has them: toggles,
+ * sliders, dropdowns, items, panels, dialogs and the drawer are stock. So there are no
+ * `--mochi-corner*` or `--mochi-scallop` overrides here (a test keeps it so).
+ *
+ * Everything is under `.jukie-skin-remochi`, bar the identity values and the portaled drawer's
+ * colour. Nothing here touches the Onyx view.
+ */
+
+/* ---- Identity values ------------------------------------------------------------------- */
+
+:root {
+  --px-corner: 16px 4px 16px 16px;
+  --px-corner-40: 12px 3px 12px 12px;
+  --px-corner-20: 7px 2px 7px 7px;
+
+  --px-spinner-red: #ff4a4a;
+  --px-spinner-red-outline: #a12c2c;
+  --px-spinner-blue: #69cdff;
+  --px-spinner-blue-outline: #33647c;
+  --px-spinner-yellow: #ffb80d;
+  --px-spinner-yellow-outline: #5d4305;
+
+  --px-font-display: 'Mochi Light', 'Mochi Lato', 'Lato', sans-serif;
+  --px-font-display-tracking: 0.14em;
+  --px-font-ui: 'Mochi Medium', 'Mochi Lato', 'Lato', sans-serif;
+  --px-font-accent: 'Mochi Bold Oblique', 'Mochi Lato', 'Lato', sans-serif;
+}
+
+/* ---- Jukie's chrome -------------------------------------------------------------------- */
+
+.jukie-skin-remochi {
+  --jukie-accent: var(--mochi-primary, #69cdff);
+  --jukie-text: var(--mochi-text);
+  --jukie-muted: var(--mochi-panel-text-muted);
+  --jukie-surface: color-mix(in srgb, var(--mochi-text) 8%, transparent);
+  --jukie-border: var(--mochi-border);
+  /* The three tones of a Pyxis window, as the PIM apps mix them. */
+  --jukie-rail: color-mix(in srgb, var(--mochi-surface) 12%, var(--mochi-bg));
+  --jukie-stream: color-mix(in srgb, var(--mochi-surface) 54%, var(--mochi-bg));
+  --jukie-sheet: var(--mochi-surface);
+  --jukie-gutter: 32px;
+  --jukie-nav-w: 220px; /* the sidebar's column, as in app.css */
+  --jukie-bar-h: 64px;
+  --jukie-peek: 320px; /* as PANEL_PEEK in screens/shell.ts */
+
+  font-family: var(--px-font-ui);
+  color: var(--mochi-text);
+  background: var(--jukie-sheet);
+}
+
+/* What names a place: Mochi Light in capitals. */
+.jukie-skin-remochi .mochi-header,
+.jukie-skin-remochi .jukie-brand-name {
+  font-family: var(--px-font-display);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+/* What names a group: Mochi Bold Oblique, as it is written. */
+.jukie-skin-remochi .mochi-subheader,
+.jukie-skin-remochi .mochi-collapsable-header {
+  font-family: var(--px-font-accent);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mochi-text);
+}
+
+/* Remochi's own content elements set a face of their own; here they take the role. */
+.jukie-skin-remochi .mochi-header-content,
+.jukie-skin-remochi .mochi-subheader-content {
+  font-family: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+.jukie-skin-remochi .mochi-subheader-content {
+  font-size: 1.2rem;
+  text-transform: none;
+}
+
+.jukie-skin-remochi .jukie-accent-word {
+  font-family: var(--px-font-accent);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--jukie-muted);
+}
+
+/* ---- Tiles: the player's round controls, and the app's own icon at sign in --------------------- */
+
+.jukie-skin-remochi .jukie-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%; /* player controls are round; the waterdrop is for art and the app's icon */
+  color: var(--mochi-text);
+  cursor: pointer;
+  font-size: 21px;
+}
+
+.jukie-skin-remochi .jukie-tile-accent {
+  color: #fff;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--jukie-accent) 82%, #fff) 0%,
+    var(--jukie-accent) 55%,
+    color-mix(in srgb, var(--jukie-accent) 80%, #000) 100%
+  );
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--jukie-accent) 40%, transparent);
+}
+
+.jukie-skin-remochi .jukie-tile-sys {
+  background: color-mix(in srgb, var(--mochi-text) 5%, var(--mochi-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mochi-text) 14%, transparent);
+  transition: background-color 0.15s ease;
+}
+
+.jukie-skin-remochi .jukie-tile-sys:hover {
+  background: color-mix(in srgb, var(--mochi-text) 12%, var(--mochi-surface));
+}
+
+.jukie-skin-remochi .jukie-tile:active {
+  transform: translateY(1px);
+}
+
+.jukie-skin-remochi .jukie-tile-xl {
+  width: 88px;
+  height: 88px;
+  border-radius: 28px 6px 28px 28px;
+  font-size: 46px;
+}
+
+/* A control that is on shows the accent's light on the screen's edge, as a running app does
+   on the launch bar: short when on, long when it means more (repeat one). */
+.jukie-skin-remochi .jukie-on::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  width: 16px;
+  height: 3px;
+  margin-left: -8px;
+  border-radius: 2px;
+  background: var(--jukie-accent);
+  box-shadow: 0 0 8px 1px var(--jukie-accent);
+}
+
+.jukie-skin-remochi .jukie-on-one::after {
+  width: 28px;
+  margin-left: -14px;
+  box-shadow: 0 0 12px 2px var(--jukie-accent);
+}
+
+/* ---- Shell: the rail on the left, the ledge along the bottom ---------------------------- */
+
+.jukie-skin-remochi .jukie-shell {
+  position: relative;
+  grid-template-rows: 1fr;
+  grid-template-areas: 'nav main';
+}
+
+/* The sidebar ends where the bar begins. It is a list that grows with the playlists, and one that
+   ran on under the bar would have its last items (Now Playing, Settings) under the controls. A
+   fade at its foot says there is more; the padding lets the last item scroll clear of the fade. */
+.jukie-skin-remochi .jukie-nav {
+  align-self: start;
+  height: calc(100% - var(--jukie-bar-h));
+  scrollbar-width: none;
+  padding: 0 0 36px;
+  background: var(--jukie-rail);
+  border-right: 1px solid var(--mochi-pane-edge);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+}
+
+.jukie-skin-remochi .jukie-main {
+  background: var(--jukie-sheet);
+}
+
+/* A screen that scrolls scrolls clear of the bar. */
+.jukie-skin-remochi .jukie-main > [data-duyo-kind^='Jukie.'] {
+  padding-bottom: calc(var(--jukie-bar-h) + 12px);
+}
+
+/* The stack of panels ends where the bar begins. Each panel has a handle at its bottom edge
+   (Remochi's grabber: drag to reveal the panels behind, or to close), and a stack that ran
+   under the bar would have its handles under the controls, out of reach. */
+.jukie-skin-remochi .jukie-main > [data-duyo-kind='remochi.RepanelStack'] {
+  height: calc(100% - var(--jukie-bar-h)) !important;
+}
+
+.jukie-skin-remochi .jukie-panel {
+  padding-bottom: 12px;
+}
+
+/* The player is the window's ledge: a rule, and the two tones above it carried down. */
+.jukie-skin-remochi .jukie-player {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: var(--jukie-bar-h);
+  flex-wrap: nowrap;
+  gap: 14px;
+  padding: 0 20px 0 12px; /* the four transport tiles centred under the sidebar */
+  border-top: 1px solid var(--mochi-border);
+  background: linear-gradient(
+    to right,
+    var(--jukie-rail) calc(var(--jukie-nav-w) - 1px),
+    var(--mochi-pane-edge) calc(var(--jukie-nav-w) - 1px),
+    var(--mochi-pane-edge) var(--jukie-nav-w),
+    var(--jukie-sheet) var(--jukie-nav-w)
+  );
+}
+
+.jukie-skin-remochi .jukie-player > .jukie-scrubber {
+  padding-left: 14px;
+}
+
+.jukie-skin-remochi .jukie-transport {
+  gap: 10px;
+}
+
+.jukie-skin-remochi .jukie-play {
+  width: 46px;
+  height: 46px;
+}
+
+/* The playing position, along the edge. */
+.jukie-skin-remochi .jukie-edge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  max-width: 100%;
+  background: var(--jukie-accent);
+  pointer-events: none;
+  transition: width 0.25s linear;
+}
+
+/* The slider is Remochi's, as it is: its track, fill and thumb keep their own shape and colour.
+   Only its spacing changes. Remochi gives the track 42px above and 36px below it, for a 28px
+   thumb, which a 64px bar has no room for; the slider's own height becomes the hit area. */
+.jukie-skin-remochi .jukie-scrubber [role='slider'] {
+  display: flex;
+  align-items: center;
+  height: 24px;
+}
+
+.jukie-skin-remochi .jukie-scrubber [role='slider'] > div {
+  flex: 1;
+  margin: 0;
+}
+
+/* ---- The rail -------------------------------------------------------------------------- */
+
+.jukie-skin-remochi .jukie-brand {
+  padding: 24px 22px 10px;
+}
+
+.jukie-skin-remochi .jukie-brand-name {
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+/* The playing song takes the title's place: no box round it. */
+.jukie-skin-remochi .jukie-nav .mochi-item {
+  margin: 12px 0 4px;
+  padding: 8px 18px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.jukie-skin-remochi .jukie-nav .mochi-item-icon {
+  background: transparent;
+  border-color: transparent;
+}
+
+.jukie-skin-remochi .jukie-nav .mochi-item-title {
+  font-family: var(--px-font-accent);
+  font-style: italic;
+}
+
+.jukie-skin-remochi .mochi-collapsable {
+  margin-bottom: 0;
+}
+
+.jukie-skin-remochi .mochi-collapsable-header {
+  padding: 8px 22px;
+  font-size: 1.15rem;
+}
+
+/* The NubbinDivider between groups is the rule; Collapsable's own would double it. */
+.jukie-skin-remochi .mochi-collapsable-footer {
+  display: none;
+}
+
+.jukie-skin-remochi .mochi-sliding-menu-item {
+  position: relative;
+  min-height: 44px;
+  font-family: var(--px-font-ui);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
+  transition: background-color 0.15s ease;
+}
+
+.jukie-skin-remochi .mochi-sliding-menu-item:hover {
+  background: var(--mochi-hover);
+}
+
+/* The page you are on: a flat tint and a bar at the edge, as Tasks marks its view. */
+.jukie-skin-remochi .mochi-sliding-menu-item--active,
+.jukie-skin-remochi .mochi-sliding-menu-item--active:hover {
+  background: var(--mochi-primary-soft);
+  color: var(--mochi-text);
+  font-family: var(--px-font-accent);
+  font-weight: 700;
+}
+
+.jukie-skin-remochi .mochi-sliding-menu-item--active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--jukie-accent);
+}
+
+/* The drawer a narrow window slides the same menu into. */
+.mochi-sliding-menu {
+  background: var(--mochi-surface);
+}
+
+/* ---- Panes ------------------------------------------------------------------------------ */
+
+/* Panels in a stack overlap, so they are opaque. The one in front is the sheet and those under it
+   are the stream; the token is set too, so each panel's handle picks up the same colour. */
+.jukie-skin-remochi .mochi-panel {
+  --mochi-panel-bg: var(--jukie-stream);
+  background: var(--mochi-panel-bg);
+}
+
+.jukie-skin-remochi .repanel__panel[data-active='true'] .mochi-panel {
+  --mochi-panel-bg: var(--jukie-sheet);
+}
+
+/* A panel with another over it shows only its left `peek` px (the shell sets the stack's `peek` to
+   this, 320). Its content is laid out in that width, so a long name ends in dots at the edge of
+   what is showing instead of running under the next panel. */
+.jukie-skin-remochi .repanel__panel:not([data-active='true']) .jukie-panel {
+  padding-right: calc(100% - var(--jukie-peek) + 12px);
+}
+
+.jukie-skin-remochi .repanel__panel {
+  filter: none;
+}
+
+/* A pane's head: the title large, the count in a Badge, the commands as capped words. */
+.jukie-skin-remochi .jukie-strip .mochi-header {
+  height: auto;
+  min-height: 78px;
+  padding: 0 var(--jukie-gutter) 10px;
+  gap: 12px;
+}
+
+.jukie-skin-remochi .jukie-strip .mochi-header {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.jukie-skin-remochi .jukie-strip .mochi-header-content {
+  flex-basis: max-content;
+}
+
+.jukie-skin-remochi .jukie-strip .mochi-header-controls {
+  gap: 10px;
+  margin-left: auto;
+}
+
+.jukie-skin-remochi .jukie-strip .mochi-button {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.jukie-skin-remochi .jukie-strip-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 0 var(--jukie-gutter);
+}
+
+/* Form controls don't take the page's face by themselves. */
+.jukie-skin-remochi input {
+  font-family: var(--px-font-ui);
+}
+
+/* A quiet field: the pane shows through, inside a hairline. */
+.jukie-skin-remochi .jukie-strip-search input,
+.jukie-skin-remochi .jukie-search-box input {
+  background: transparent;
+  border: 1px solid var(--mochi-border);
+}
+
+/* The strip carries its own space, so the divider after it only costs room. */
+.jukie-skin-remochi [data-duyo-kind='jukie.LibraryHeader'] + [data-duyo-kind='remochi.Divider'],
+.jukie-skin-remochi [data-duyo-kind='jukie.PageHeader'] + [data-duyo-kind='remochi.Divider'] {
+  display: none;
+}
+
+/* The library's own title is a pane's head too. */
+.jukie-skin-remochi [data-duyo-kind='Jukie.Remochi.Library'] .mochi-header {
+  height: auto;
+  min-height: 78px;
+  padding-bottom: 10px;
+}
+
+.jukie-skin-remochi [data-duyo-kind='Jukie.Remochi.Library'] > [data-duyo-kind='remochi.Divider'] {
+  display: none;
+}
+
+/* Rules between groups are hairlines. */
+.jukie-skin-remochi [data-duyo-kind='remochi.Divider'] {
+  height: 1px !important;
+  border: 0 !important;
+  background: var(--mochi-border) !important;
+}
+
+/* The sprites are drawn for Remochi's buttons. Here they are glyphs like the rest: one ink, in
+   the theme's own colour (the accent tile's is always white). */
+.jukie-skin-remochi .jukie-tile-sys span[aria-hidden='true'],
+.jukie-skin-remochi .jukie-tile-sys img {
+  filter: brightness(0) invert(1);
+  opacity: 0.86;
+}
+
+:root[data-mochi-theme='light'] .jukie-skin-remochi .jukie-tile-sys span[aria-hidden='true'],
+:root[data-mochi-theme='light'] .jukie-skin-remochi .jukie-tile-sys img {
+  filter: brightness(0);
+  opacity: 0.72;
+}
+
+.jukie-skin-remochi .jukie-tile-accent span[aria-hidden='true'],
+.jukie-skin-remochi .jukie-tile-accent img {
+  filter: brightness(0) invert(1);
+}
+
+/* Thin scrollbars, in the ink. */
+.jukie-skin-remochi * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--mochi-text) 26%, transparent) transparent;
+}
+
+/* ---- Lists ----------------------------------------------------------------------------- */
+
+.jukie-skin-remochi .jukie-letter {
+  padding: 12px var(--jukie-gutter) 0;
+}
+
+.jukie-skin-remochi .jukie-letter h4 {
+  margin: 0;
+  font-family: var(--px-font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--jukie-muted);
+}
+
+.jukie-skin-remochi .jukie-row-active {
+  background: var(--mochi-primary-soft);
+  box-shadow: inset 3px 0 0 var(--jukie-accent);
+}
+
+/* Remochi's list item keeps its content at its natural width (a flex child with min-width: auto),
+   so the ellipsis on a long title or name never gets to apply and the list just cuts the text off.
+   Letting it shrink is spacing, not shape. */
+.jukie-skin-remochi .mochi-list-item-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.jukie-skin-remochi .mochi-list-item {
+  border-bottom: 0;
+  font-size: 1.05rem;
+}
+
+/* A row: the name, what is said of it underneath, and a stamp at the end. */
+.jukie-skin-remochi .jukie-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 9px 0;
+}
+
+.jukie-skin-remochi .jukie-line-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.jukie-skin-remochi .jukie-line-title,
+.jukie-skin-remochi .jukie-line-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jukie-skin-remochi .jukie-line-title {
+  font-family: var(--px-font-accent);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.jukie-skin-remochi .jukie-line-sub {
+  font-family: var(--px-font-ui);
+  font-size: 0.9rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--jukie-muted);
+}
+
+.jukie-skin-remochi .jukie-line-stamp {
+  flex: none;
+  padding-right: 20px; /* clear of the A to Z */
+  font-size: 0.82rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--jukie-muted);
+}
+
+/* Grid tiles lie flat on the pane, and tint under the pointer. */
+.jukie-skin-remochi .jukie-card {
+  padding: 10px 10px 12px;
+  border-radius: var(--px-corner-40);
+  transition: background-color 0.15s ease;
+}
+
+/* A tile's name (under its art) is set as a row's is. */
+.jukie-skin-remochi .jukie-card > div:nth-child(2) {
+  font-family: var(--px-font-accent);
+  font-style: italic;
+}
+
+.jukie-skin-remochi .jukie-card:hover {
+  background: var(--mochi-hover);
+}
+
+/* ---- Detail pages, settings, login, back ------------------------------------------------ */
+
+/* A title that is the name of what you opened wraps, rather than ending in dots. */
+.jukie-skin-remochi .jukie-hero .mochi-header,
+.jukie-skin-remochi .jukie-hero .mochi-subheader {
+  height: auto;
+  min-height: 0;
+  padding-top: 6px;
+  padding-bottom: 2px;
+  white-space: normal;
+  line-height: 1.15;
+}
+
+.jukie-skin-remochi .jukie-hero .mochi-header {
+  font-size: 2.2rem;
+  letter-spacing: -0.025em;
+}
+
+/* What is said of it sits close under its name. */
+.jukie-skin-remochi .jukie-hero .mochi-subheader,
+.jukie-skin-remochi .jukie-hero .mochi-subheader-content {
+  padding-top: 0;
+}
+
+.jukie-skin-remochi .jukie-hero .mochi-header-content,
+.jukie-skin-remochi .jukie-hero .mochi-subheader-content {
+  width: auto !important;
+  max-width: 100%;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  min-width: 0;
+  overflow-wrap: anywhere; /* a single word wider than a covered panel breaks too */
+}
+
+/* Remochi's Header carries 32px of padding of its own; beside the art that is a gap too many. Under
+   the art the text is centred instead. */
+.jukie-skin-remochi .jukie-hero-text {
+  margin-left: -32px;
+}
+
+@container (max-width: 520px) {
+  .jukie-skin-remochi .jukie-hero-text {
+    margin-left: 0;
+  }
+
+  .jukie-skin-remochi .jukie-hero .mochi-header,
+  .jukie-skin-remochi .jukie-hero .mochi-subheader {
+    justify-content: center;
+    padding-left: 12px;
+    padding-right: 12px;
+    text-align: center;
+  }
+}
+
+.jukie-skin-remochi .jukie-hero .mochi-subheader-content {
+  font-family: var(--px-font-ui);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--jukie-muted);
+}
+
+/* Settings are fields on the sheet: a name on the left, its control on the right, no box. */
+.jukie-skin-remochi .jukie-section .mochi-item {
+  min-height: 56px;
+  padding-inline: 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.jukie-skin-remochi .jukie-section .mochi-item-title {
+  font-family: var(--px-font-accent);
+  font-size: 1.03rem;
+}
+
+.jukie-skin-remochi .jukie-back {
+  display: flex;
+  padding: 12px var(--jukie-gutter) 0;
+}
+
+.jukie-skin-remochi .jukie-back .mochi-button {
+  font-size: 1rem;
+}
+
+.jukie-skin-remochi .jukie-login-name {
+  font-family: var(--px-font-display);
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.jukie-skin-remochi .jukie-login-tagline {
+  font-family: var(--px-font-ui);
+  font-style: italic;
+  color: var(--jukie-muted);
+}
+
+/* The now-playing covers: the waterdrop, large. */
+.jukie-skin-remochi .jukie-cover {
+  border-radius: var(--px-corner) !important;
+}
+
+.jukie-skin-remochi .jukie-now-title {
+  font-family: var(--px-font-display);
+  font-weight: 400;
+  font-size: 2.2rem;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+/* ---- Narrow windows -------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .jukie-skin-remochi {
+    --jukie-bar-h: 112px;
+    --jukie-gutter: 16px;
+  }
+
+  /* No sidebar: the screen takes the whole width (this has to say so again, because the
+     desktop areas above are more specific than the narrow ones in app.css). */
+  .jukie-skin-remochi .jukie-shell {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'main';
+  }
+
+  .jukie-skin-remochi .jukie-player {
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    padding: 6px 14px 10px;
+    background: var(--jukie-sheet);
+    /* Six tiles in a row (Now Playing, shuffle, previous, play, next, repeat) have to fit a
+       320px phone: 286px of tiles and gaps in 292px. */
+    column-gap: 8px;
+  }
+
+  .jukie-skin-remochi .jukie-transport {
+    gap: 8px;
+  }
+
+  .jukie-skin-remochi .jukie-player > .jukie-scrubber {
+    padding-left: 0;
+  }
+
+  .jukie-skin-remochi .jukie-strip .mochi-header-content {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jukie-skin-remochi .jukie-card,
+  .jukie-skin-remochi .jukie-edge,
+  .jukie-skin-remochi .jukie-tile-sys {
+    transition: none;
+  }
+}

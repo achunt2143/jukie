@@ -1,0 +1,143 @@
+{
+  "name": "Jukie.Onyx.Settings",
+  "kind": "duyo.Control",
+  "components": [
+    {
+      "kind": "jukie.PageHeader",
+      "title": "Settings",
+      "onMenu": "menu"
+    },
+    {
+      "kind": "onyx.Divider",
+      "caption": "Appearance"
+    },
+    {
+      "classes": "jukie-section",
+      "components": [
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Library view",
+          "components": [
+            {
+              "kind": "onyx.RadioGroup",
+              "name": "libraryView",
+              "onActiveChanged": "libraryViewChosen",
+              "components": [
+                {
+                  "kind": "onyx.RadioButton",
+                  "content": "List"
+                },
+                {
+                  "kind": "onyx.RadioButton",
+                  "content": "Grid"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Interface",
+          "components": [
+            {
+              "kind": "onyx.RadioGroup",
+              "name": "skin",
+              "onActiveChanged": "skinChosen",
+              "components": [
+                {
+                  "kind": "onyx.RadioButton",
+                  "content": "Remochi"
+                },
+                {
+                  "kind": "onyx.RadioButton",
+                  "content": "Onyx"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "onyx.Divider",
+      "caption": "Playback"
+    },
+    {
+      "classes": "jukie-section",
+      "components": [
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Streaming quality",
+          "components": [
+            {
+              "kind": "onyx.RadioGroup",
+              "components": [
+                {
+                  "kind": "onyx.RadioButton",
+                  "content": "High",
+                  "active": true
+                },
+                {
+                  "kind": "onyx.RadioButton",
+                  "content": "Standard"
+                },
+                {
+                  "kind": "onyx.RadioButton",
+                  "content": "Low"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Crossfade",
+          "components": [
+            {
+              "kind": "onyx.ToggleButton",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "onyx.Divider",
+      "caption": "Notifications"
+    },
+    {
+      "classes": "jukie-section",
+      "components": [
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Show now-playing notifications",
+          "components": [
+            {
+              "kind": "onyx.ToggleButton",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "onyx.Divider",
+      "caption": "About"
+    },
+    {
+      "classes": "jukie-section",
+      "components": [
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Version",
+          "content": "0.1.0"
+        },
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Platform",
+          "content": "Duyo · Onyx"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Jukie.Onyx.Loading",
+  "kind": "duyo.Control",
+  "classes": "jukie-center",
+  "components": [
+    {
+      "kind": "onyx.Spinner",
+      "name": "spinner"
+    }
+  ]
+}

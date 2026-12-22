@@ -1,0 +1,47 @@
+{
+  "name": "Jukie.Onyx.Artists",
+  "kind": "duyo.Control",
+  "published": {
+    "query": ""
+  },
+  "style": "position: relative;",
+  "components": [
+    {
+      "kind": "jukie.LibraryHeader",
+      "name": "header",
+      "title": "Artists",
+      "onQuery": "searched",
+      "onMenu": "menu"
+    },
+    {
+      "name": "busy",
+      "classes": "jukie-busy",
+      "showing": false,
+      "components": [
+        {
+          "kind": "onyx.Spinner"
+        }
+      ]
+    },
+    {
+      "kind": "jukie.EmptyState",
+      "name": "empty",
+      "image": "emptyArtists",
+      "showing": false
+    },
+    {
+      "kind": "jukie.EntityList",
+      "name": "list",
+      "grouped": true,
+      "round": true,
+      "fallback": "person",
+      "playMatch": "artist",
+      "showing": false,
+      "onOpen": "opened"
+    },
+    {
+      "kind": "jukie.AlphaScroller",
+      "onSelectLetter": "scrollTo"
+    }
+  ]
+}

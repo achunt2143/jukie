@@ -1,0 +1,117 @@
+{
+  "name": "Jukie.Remochi.PlayerBar",
+  "kind": "duyo.Control",
+  "components": [
+    {
+      "classes": "jukie-transport",
+      "components": [
+        {
+          "tag": "button",
+          "name": "prev",
+          "classes": "jukie-tile jukie-tile-sys",
+          "attributes": {
+            "aria-label": "Previous"
+          },
+          "ontap": "previous",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "image": "prev",
+              "width": 18,
+              "height": 18
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "name": "play",
+          "classes": "jukie-tile jukie-tile-accent jukie-play",
+          "attributes": {
+            "aria-label": "Play or pause"
+          },
+          "ontap": "togglePlay",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "name": "playIcon",
+              "sheet": "play"
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "name": "next",
+          "classes": "jukie-tile jukie-tile-sys",
+          "attributes": {
+            "aria-label": "Next"
+          },
+          "ontap": "next",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "image": "next",
+              "width": 18,
+              "height": 18
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "name": "repeat",
+          "classes": "jukie-tile jukie-tile-sys",
+          "attributes": {
+            "aria-label": "Repeat"
+          },
+          "ontap": "cycleRepeat",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "name": "repeatIcon",
+              "sheet": "repeat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "jukie.Scrubber",
+      "classes": "jukie-scrubber"
+    },
+    {
+      "classes": "jukie-transport-end",
+      "components": [
+        {
+          "tag": "button",
+          "name": "nowPlaying",
+          "classes": "jukie-tile jukie-tile-sys jukie-narrow-only",
+          "attributes": {
+            "aria-label": "Now playing"
+          },
+          "ontap": "openNowPlaying",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "glyph": "eq"
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "name": "shuffle",
+          "classes": "jukie-tile jukie-tile-sys",
+          "attributes": {
+            "aria-label": "Shuffle"
+          },
+          "ontap": "toggleShuffle",
+          "components": [
+            {
+              "kind": "jukie.Icon",
+              "name": "shuffleIcon",
+              "sheet": "shuffle"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

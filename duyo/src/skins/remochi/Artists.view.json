@@ -1,0 +1,54 @@
+{
+  "name": "Jukie.Remochi.Artists",
+  "kind": "duyo.Control",
+  "published": {
+    "query": ""
+  },
+  "style": "position: relative;",
+  "components": [
+    {
+      "kind": "jukie.LibraryHeader",
+      "name": "header",
+      "title": "Artists",
+      "onQuery": "searched",
+      "onMenu": "menu"
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "name": "busy",
+      "classes": "jukie-busy",
+      "showing": false,
+      "components": [
+        {
+          "kind": "remochi.Spinner",
+          "active": true,
+          "styleType": "dark",
+          "size": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "jukie.EmptyState",
+      "name": "empty",
+      "image": "emptyArtists",
+      "showing": false
+    },
+    {
+      "kind": "jukie.EntityList",
+      "name": "list",
+      "grouped": true,
+      "round": true,
+      "fallback": "person",
+      "playMatch": "artist",
+      "showing": false,
+      "onOpen": "opened"
+    },
+    {
+      "kind": "jukie.AlphaScroller",
+      "onSelectLetter": "scrollTo"
+    }
+  ]
+}

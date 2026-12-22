@@ -1,0 +1,14 @@
+{
+  "name": "Jukie.Remochi.Loading",
+  "kind": "duyo.Control",
+  "classes": "jukie-center",
+  "components": [
+    {
+      "kind": "remochi.Spinner",
+      "active": true,
+      "styleType": "dark",
+      "size": "large",
+      "name": "spinner"
+    }
+  ]
+}

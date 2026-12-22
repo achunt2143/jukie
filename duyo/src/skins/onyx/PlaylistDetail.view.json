@@ -1,0 +1,33 @@
+{
+  "name": "Jukie.Onyx.PlaylistDetail",
+  "kind": "duyo.Control",
+  "published": {
+    "itemId": ""
+  },
+  "components": [
+    {
+      "name": "busy",
+      "classes": "jukie-busy jukie-busy-large",
+      "components": [
+        {
+          "kind": "onyx.Spinner"
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "showing": false,
+      "components": [
+        {
+          "kind": "jukie.DetailHero",
+          "name": "hero",
+          "fallback": "queue"
+        },
+        {
+          "kind": "jukie.TrackList",
+          "name": "list"
+        }
+      ]
+    }
+  ]
+}

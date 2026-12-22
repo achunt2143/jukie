@@ -1,0 +1,41 @@
+{
+  "name": "Jukie.Remochi.GenreDetail",
+  "kind": "duyo.Control",
+  "published": {
+    "itemId": "",
+    "itemName": ""
+  },
+  "components": [
+    {
+      "kind": "remochi.Header",
+      "name": "title",
+      "content": "Genre"
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "name": "busy",
+      "classes": "jukie-busy jukie-busy-large",
+      "components": [
+        {
+          "kind": "remochi.Spinner",
+          "active": true,
+          "styleType": "dark",
+          "size": "large"
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "showing": false,
+      "components": [
+        {
+          "kind": "jukie.TrackList",
+          "name": "list"
+        }
+      ]
+    }
+  ]
+}

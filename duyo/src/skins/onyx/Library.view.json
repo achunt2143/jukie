@@ -1,0 +1,45 @@
+{
+  "name": "Jukie.Onyx.Library",
+  "kind": "duyo.Control",
+  "components": [
+    {
+      "kind": "onyx.Header",
+      "content": "My Library"
+    },
+    {
+      "kind": "onyx.RowGroup",
+      "components": [
+        {
+          "kind": "onyx.Item",
+          "name": "songs",
+          "content": "🎵 Songs",
+          "ontap": "open"
+        },
+        {
+          "kind": "onyx.Item",
+          "name": "artists",
+          "content": "👤 Artists",
+          "ontap": "open"
+        },
+        {
+          "kind": "onyx.Item",
+          "name": "albums",
+          "content": "💿 Albums",
+          "ontap": "open"
+        },
+        {
+          "kind": "onyx.Item",
+          "name": "genres",
+          "content": "🎼 Genres",
+          "ontap": "open"
+        },
+        {
+          "kind": "onyx.Item",
+          "name": "playlists",
+          "content": "📋 Playlists",
+          "ontap": "open"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Jukie.Onyx.Search",
+  "kind": "duyo.Control",
+  "published": {
+    "query": ""
+  },
+  "components": [
+    {
+      "kind": "jukie.PageHeader",
+      "title": "Search",
+      "onMenu": "menu"
+    },
+    {
+      "classes": "jukie-search-box",
+      "components": [
+        {
+          "kind": "onyx.InputDecorator",
+          "style": "display: block;",
+          "components": [
+            {
+              "kind": "onyx.Input",
+              "type": "search",
+              "placeholder": "Search Apple Music… (press Enter)",
+              "style": "width: 100%;",
+              "oninput": "typed",
+              "onchange": "run"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "busy",
+      "classes": "jukie-busy",
+      "showing": false,
+      "components": [
+        {
+          "kind": "onyx.Spinner"
+        }
+      ]
+    },
+    {
+      "name": "artistsSection",
+      "showing": false,
+      "components": [
+        {
+          "kind": "onyx.Divider",
+          "caption": "Artists"
+        },
+        {
+          "kind": "jukie.EntityList",
+          "name": "artists",
+          "round": true,
+          "fallback": "person",
+          "onOpen": "openArtist"
+        }
+      ]
+    },
+    {
+      "name": "albumsSection",
+      "showing": false,
+      "components": [
+        {
+          "kind": "onyx.Divider",
+          "caption": "Albums"
+        },
+        {
+          "kind": "jukie.EntityList",
+          "name": "albums",
+          "fallback": "album",
+          "onOpen": "openAlbum"
+        }
+      ]
+    },
+    {
+      "name": "songsSection",
+      "showing": false,
+      "components": [
+        {
+          "kind": "onyx.Divider",
+          "caption": "Songs"
+        },
+        {
+          "kind": "jukie.TrackList",
+          "name": "songs"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "name": "none",
+      "classes": "jukie-no-results",
+      "showing": false
+    }
+  ]
+}

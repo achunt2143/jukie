@@ -1,0 +1,6 @@
+node_modules
+dist
+
+# Real developer token. Copy .env.example to .env.local and fill it in; never commit it.
+.env.local
+.env.*.local

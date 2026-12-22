@@ -1,0 +1,171 @@
+{
+  "name": "Jukie.Remochi.Settings",
+  "kind": "duyo.Control",
+  "components": [
+    {
+      "kind": "jukie.PageHeader",
+      "title": "Settings",
+      "onMenu": "menu"
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "kind": "remochi.Subheader",
+      "content": "Appearance"
+    },
+    {
+      "classes": "jukie-section",
+      "components": [
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Dark mode",
+          "components": [
+            {
+              "kind": "remochi.Toggle",
+              "name": "dark",
+              "value": true,
+              "onChange": "darkToggled"
+            }
+          ]
+        },
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Library view",
+          "components": [
+            {
+              "kind": "remochi.ViewSelectButton",
+              "name": "libraryView",
+              "items": [
+                {
+                  "content": "List",
+                  "value": "list"
+                },
+                {
+                  "content": "Grid",
+                  "value": "grid"
+                }
+              ],
+              "onSelect": "libraryViewChosen"
+            }
+          ]
+        },
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Interface",
+          "components": [
+            {
+              "kind": "remochi.ViewSelectButton",
+              "name": "skin",
+              "items": [
+                {
+                  "content": "Remochi",
+                  "value": "remochi"
+                },
+                {
+                  "content": "Onyx",
+                  "value": "onyx"
+                }
+              ],
+              "onSelect": "skinChosen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "kind": "remochi.Subheader",
+      "content": "Playback"
+    },
+    {
+      "classes": "jukie-section",
+      "components": [
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Streaming quality",
+          "components": [
+            {
+              "kind": "remochi.Dropdown",
+              "value": "high",
+              "options": [
+                {
+                  "label": "High (256 kbps AAC)",
+                  "value": "high"
+                },
+                {
+                  "label": "Standard (128 kbps AAC)",
+                  "value": "standard"
+                },
+                {
+                  "label": "Low (64 kbps AAC)",
+                  "value": "low"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Crossfade",
+          "components": [
+            {
+              "kind": "remochi.Toggle",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "kind": "remochi.Subheader",
+      "content": "Notifications"
+    },
+    {
+      "classes": "jukie-section",
+      "components": [
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Show now-playing notifications",
+          "components": [
+            {
+              "kind": "remochi.Toggle",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "remochi.Divider",
+      "style": "margin-top: 12px; margin-bottom: 24px;"
+    },
+    {
+      "kind": "remochi.Subheader",
+      "content": "About"
+    },
+    {
+      "classes": "jukie-section",
+      "components": [
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Version",
+          "content": "0.1.0"
+        },
+        {
+          "kind": "jukie.SettingsRow",
+          "title": "Platform",
+          "content": "Duyo · Remochi"
+        }
+      ]
+    }
+  ]
+}

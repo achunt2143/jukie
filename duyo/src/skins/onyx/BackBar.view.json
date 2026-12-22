@@ -1,0 +1,23 @@
+{
+  "name": "Jukie.Onyx.BackBar",
+  "kind": "duyo.Control",
+  "tag": "button",
+  "classes": "jukie-back onyx-button",
+  "attributes": {
+    "aria-label": "Back"
+  },
+  "handlers": {
+    "ontap": "back"
+  },
+  "components": [
+    {
+      "kind": "jukie.Icon",
+      "name": "arrow",
+      "glyph": "back"
+    },
+    {
+      "tag": "span",
+      "content": "Back"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Jukie.Remochi.App",
+  "kind": "remochi.ThemeWrapper",
+  "defaultTheme": "dark",
+  "published": { "skin": "remochi", "mode": "" },
+  "components": [{ "name": "stage", "classes": "jukie-root jukie-skin-remochi" }]
+}

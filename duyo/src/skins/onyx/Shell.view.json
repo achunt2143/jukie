@@ -1,0 +1,53 @@
+{
+  "name": "Jukie.Onyx.Shell",
+  "kind": "duyo.Control",
+  "published": {
+    "skin": "onyx"
+  },
+  "handlers": {
+    "onOpenMenu": "openMenu",
+    "onNavigate": "goTo",
+    "onOpenPanel": "openPanel",
+    "onPopPanel": "popPanel"
+  },
+  "components": [
+    {
+      "classes": "jukie-shell",
+      "components": [
+        {
+          "kind": "Jukie.Onyx.Nav",
+          "name": "nav",
+          "tag": "nav",
+          "classes": "jukie-nav"
+        },
+        {
+          "name": "main",
+          "tag": "main",
+          "classes": "jukie-main"
+        },
+        {
+          "kind": "Jukie.Onyx.PlayerBar",
+          "name": "player",
+          "classes": "jukie-player onyx-toolbar"
+        }
+      ]
+    },
+    {
+      "kind": "onyx.Popup",
+      "name": "drawer",
+      "modal": true,
+      "floating": true,
+      "autoDismiss": true,
+      "scrim": true,
+      "showing": false,
+      "classes": "jukie-onyx-drawer",
+      "components": [
+        {
+          "kind": "Jukie.Onyx.Nav",
+          "name": "drawerNav",
+          "classes": "jukie-drawer-nav"
+        }
+      ]
+    }
+  ]
+}
