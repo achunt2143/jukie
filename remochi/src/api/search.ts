@@ -5,21 +5,12 @@
  * and /v1/me/library/search for personal library results.
  * Both are merged and deduped in the return value.
  */
-import { getMusicKit } from './musickit';
+import { getMusicKit, getStorefront } from './musickit';
 import type { SearchResults, Track, Album, Artist } from '@/types/music';
 
 function artUrl(artwork?: { url: string }, size = 300): string | undefined {
   if (!artwork?.url) return undefined;
   return artwork.url.replace('{w}', String(size)).replace('{h}', String(size));
-}
-
-async function getStorefront(mk: MusicKit.MusicKitInstance): Promise<string> {
-  try {
-    const res = await mk.api.music('/v1/me/storefront') as { data: { data: Array<{ id: string }> } };
-    return res.data?.data?.[0]?.id ?? 'us';
-  } catch {
-    return 'us';
-  }
 }
 
 export async function search(query: string): Promise<SearchResults> {
@@ -78,6 +69,7 @@ export async function search(query: string): Promise<SearchResults> {
     artists.push({
       id: item.id,
       name: item.attributes.name as string,
+      artUrl: artUrl(item.attributes.artwork as { url: string } | undefined),
       albumCount: 0,
     });
   }

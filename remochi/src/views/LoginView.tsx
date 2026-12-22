@@ -1,4 +1,3 @@
-import React from 'react';
 import { Button, Header, Subheader, Spinner } from 'remochi';
 import { useAuth } from '@/store/AuthStore';
 
@@ -16,7 +15,7 @@ export default function LoginView() {
       padding: 32,
     }}>
       <div style={{ fontSize: 64 }}>🎵</div>
-      <Header>Jukie</Header>
+      <Header content='Jukie' />
       <Subheader content="An unofficial Apple Music client" />
 
       {error && (

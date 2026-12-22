@@ -1,27 +1,40 @@
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { Header, Subheader, Spinner, Divider } from 'remochi';
+import { useEffect, useState } from 'react';
+import { Spinner, Divider } from 'remochi';
+import { MdQueueMusic } from 'react-icons/md';
 import type { Playlist } from '@/types/music';
 import { getPlaylistById } from '@/api';
+import DetailHero from '@/components/DetailHero';
 import TrackList from '@/components/TrackList';
 
-export default function PlaylistDetailView() {
-  const { id } = useParams<{ id: string }>();
+interface Props {
+  id: string;
+}
+
+export default function PlaylistDetailView({ id }: Props) {
   const [playlist, setPlaylist] = useState<Playlist | null>(null);
 
   useEffect(() => {
-    if (id) getPlaylistById(id).then(setPlaylist);
+    setPlaylist(null);
+    getPlaylistById(id).then(setPlaylist);
   }, [id]);
 
-  if (!playlist) return <Spinner active styleType="dark" size="large" />;
+  if (!playlist) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '64px 0' }}>
+        <Spinner active styleType="dark" size="large" />
+      </div>
+    );
+  }
 
   return (
     <div>
-      <Header content={playlist.name} />
-      {playlist.description && <Subheader content={playlist.description} />}
-      <div style={{ marginBottom: 8 }} />
-      <Divider />
-      <div style={{ marginBottom: 8 }} />
+      <DetailHero
+        title={playlist.name}
+        subtitle={playlist.description || `${playlist.trackCount} tracks`}
+        artUrl={playlist.artUrl}
+        fallbackIcon={<MdQueueMusic />}
+      />
+      <Divider style={{ marginTop: 12, marginBottom: 24 }} />
       <TrackList tracks={playlist.tracks ?? []} />
     </div>
   );

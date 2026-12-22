@@ -1,8 +1,11 @@
-import React from 'react';
-import { Badge } from 'remochi';
+import { Fragment } from 'react';
+import { List, ListItem } from 'remochi';
 import type { Track } from '@/types/music';
 import { usePlayer } from '@/store/PlayerStore';
 import * as playerApi from '@/api/player';
+import LetterDivider from '@/components/LetterDivider';
+import playAlbumArtItem from '@/assets/img/play_albumartitem.png';
+import pauseAlbumArtItem from '@/assets/img/pause_albumartitem.png';
 
 function fmt(ms: number) {
   const s = Math.floor(ms / 1000);
@@ -12,62 +15,56 @@ function fmt(ms: number) {
 interface Props {
   tracks: Track[];
   onTrackClick?: (track: Track, index: number) => void;
+  getRowRef?: (track: Track) => ((el: HTMLElement | null) => void) | undefined;
+  getGroupLetter?: (track: Track) => string | undefined;
 }
 
-export default function TrackList({ tracks, onTrackClick }: Props) {
+export default function TrackList({ tracks, onTrackClick, getRowRef, getGroupLetter }: Props) {
   const { state, dispatch } = usePlayer();
 
   return (
-    <div role="list">
+    <List>
       {tracks.map((track, i) => {
         const active = state.currentTrack?.id === track.id;
+        const letter = getGroupLetter?.(track);
         return (
-          <div
-            key={track.id}
-            role="listitem"
-            onClick={() => {
-              // Optimistic: show track info in PlayerBar immediately
-              dispatch({ type: 'SET_CURRENT_TRACK', track });
-              if (onTrackClick) {
-                onTrackClick(track, i);
-              } else {
-                playerApi.playTrack(track, tracks, i);
-              }
-            }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '8px 14px',
-              borderRadius: 6,
-              marginBottom: 2,
-              cursor: 'pointer',
-              background: active ? 'var(--mochi-accent, #0071e3)' : 'transparent',
-              color: active ? '#fff' : 'inherit',
-              userSelect: 'none',
-            }}
-            onMouseEnter={(e) => {
-              if (!active) e.currentTarget.style.background = 'var(--mochi-hover, rgba(0,0,0,0.06))';
-            }}
-            onMouseLeave={(e) => {
-              if (!active) e.currentTarget.style.background = 'transparent';
-            }}
-          >
-            <span style={{ flex: 1, fontSize: 14, fontWeight: active ? 600 : 400 }}>
-              {track.title}
-            </span>
-            <span style={{ opacity: active ? 0.8 : 0.5, fontSize: 12, marginRight: 8 }}>
-              {track.artist}
-            </span>
-            {active && (
-              <Badge content="▶" background="rgba(255,255,255,0.25)" color="#fff" />
-            )}
-            <span style={{ opacity: active ? 0.8 : 0.4, fontSize: 12 }}>
-              {fmt(track.durationMs)}
-            </span>
-          </div>
+          <Fragment key={track.id}>
+            {letter && <LetterDivider letter={letter} />}
+            <div ref={getRowRef?.(track)}>
+              <ListItem
+                onSelect={(selected) => {
+                  if (!selected) return;
+                  // Optimistic: show track info in PlayerBar immediately
+                  dispatch({ type: 'SET_CURRENT_TRACK', track });
+                  dispatch({ type: 'SET_QUEUE', queue: tracks });
+                  if (onTrackClick) {
+                    onTrackClick(track, i);
+                  } else {
+                    playerApi.playTrack(track, tracks, i);
+                  }
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingRight: 32 }}>
+                  <span style={{ flex: 1, color: active ? 'var(--mochi-primary)' : undefined, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {track.title}
+                  </span>
+                  <span style={{ opacity: 0.5, fontSize: 12 }}>{track.artist}</span>
+                  {active && (
+                    <img
+                      src={state.isPlaying ? pauseAlbumArtItem : playAlbumArtItem}
+                      alt=""
+                      width={18}
+                      height={18}
+                      style={{ borderRadius: '50%', background: 'var(--mochi-primary)' }}
+                    />
+                  )}
+                  <span style={{ opacity: 0.4, fontSize: 12 }}>{fmt(track.durationMs)}</span>
+                </div>
+              </ListItem>
+            </div>
+          </Fragment>
         );
       })}
-    </div>
+    </List>
   );
 }

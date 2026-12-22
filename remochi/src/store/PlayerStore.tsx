@@ -51,15 +51,21 @@ function reducer(state: PlayerState, action: Action): PlayerState {
   switch (action.type) {
     case 'SET_CURRENT_TRACK':
       return { ...state, currentTrack: action.track, positionMs: 0, isPlaying: true };
-    case 'SET_QUEUE':
-      return { ...state, queue: action.queue };
+    case 'SET_QUEUE': {
+      const queueIndex = state.currentTrack
+        ? Math.max(0, action.queue.findIndex((t) => t.id === state.currentTrack!.id))
+        : state.queueIndex;
+      return { ...state, queue: action.queue, queueIndex };
+    }
     case 'TOGGLE_SHUFFLE':
       return { ...state, shuffle: !state.shuffle };
     case 'CYCLE_REPEAT':
       return { ...state, repeat: state.repeat === 'none' ? 'all' : state.repeat === 'all' ? 'one' : 'none' };
-    case 'MK_NOW_PLAYING':
+    case 'MK_NOW_PLAYING': {
       if (!action.track) return { ...state, currentTrack: null, isPlaying: false, positionMs: 0 };
-      return { ...state, currentTrack: action.track, positionMs: 0 };
+      const idx = state.queue.findIndex((t) => t.id === action.track!.id);
+      return { ...state, currentTrack: action.track, positionMs: 0, queueIndex: idx >= 0 ? idx : state.queueIndex };
+    }
     case 'MK_PLAYBACK_STATE':
       return { ...state, isPlaying: action.isPlaying };
     case 'MK_TIME':

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Header, List, ListItem, Divider } from 'remochi';
 
@@ -14,11 +13,11 @@ export default function LibraryView() {
   const navigate = useNavigate();
   return (
     <div>
-      <Header>My Library</Header>
-      <Divider />
+      <Header content="My Library" />
+      <Divider style={{ marginTop: 12, marginBottom: 24 }} />
       <List>
         {sections.map(({ label, path, icon }) => (
-          <ListItem key={path} onSelect={() => navigate(path)}>
+          <ListItem key={path} onSelect={(selected) => { if (selected) navigate(path); }}>
             {icon} {label}
           </ListItem>
         ))}

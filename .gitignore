@@ -35,3 +35,7 @@ __pycache__/
 *.pyc
 
 **node_modules**
+
+# Developer tokens for the web builds
+.env.local
+.env.*.local

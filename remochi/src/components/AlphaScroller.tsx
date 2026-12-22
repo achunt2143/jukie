@@ -1,4 +1,3 @@
-import React from 'react';
 
 const LETTERS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -29,7 +28,7 @@ export default function AlphaScroller({ onSelect }: Props) {
             fontSize: 11,
             fontWeight: 600,
             padding: '1px 4px',
-            color: 'var(--mochi-accent)',
+            color: 'var(--mochi-primary)',
             lineHeight: 1.2,
           }}
         >

@@ -50,7 +50,18 @@ export function LibraryStoreProvider({ children }: { children: React.ReactNode }
 
         return Promise.all([getAlbums(), getArtists(), getPlaylists()])
           .then(([albums, artists, playlists]) => {
-            setState({ tracks, albums, artists, genres, playlists, loading: false, error: null });
+            // LibraryArtists has no album-count attribute in Apple's API —
+            // derive it from the albums list we already fetched, rather than
+            // making a per-artist request.
+            const albumCountByArtist = new Map<string, number>();
+            for (const album of albums) {
+              albumCountByArtist.set(album.artist, (albumCountByArtist.get(album.artist) ?? 0) + 1);
+            }
+            const artistsWithCounts = artists.map((artist) => ({
+              ...artist,
+              albumCount: albumCountByArtist.get(artist.name) ?? 0,
+            }));
+            setState({ tracks, albums, artists: artistsWithCounts, genres, playlists, loading: false, error: null });
           });
       })
       .catch((err: Error) => {

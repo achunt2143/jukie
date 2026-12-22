@@ -1,36 +1,40 @@
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { Header, Subheader, Spinner, Divider } from 'remochi';
+import { useEffect, useState } from 'react';
+import { Spinner, Divider } from 'remochi';
+import { MdAlbum } from 'react-icons/md';
 import type { Album } from '@/types/music';
 import { getAlbumById } from '@/api';
+import DetailHero from '@/components/DetailHero';
 import TrackList from '@/components/TrackList';
 
-export default function AlbumDetailView() {
-  const { id } = useParams<{ id: string }>();
+interface Props {
+  id: string;
+}
+
+export default function AlbumDetailView({ id }: Props) {
   const [album, setAlbum] = useState<Album | null>(null);
 
   useEffect(() => {
-    if (id) getAlbumById(id).then(setAlbum);
+    setAlbum(null);
+    getAlbumById(id).then(setAlbum);
   }, [id]);
 
-  if (!album) return <Spinner active styleType="dark" size="large" />;
+  if (!album) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '64px 0' }}>
+        <Spinner active styleType="dark" size="large" />
+      </div>
+    );
+  }
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 20, marginBottom: 20 }}>
-        <div style={{ width: 140, height: 140, borderRadius: 8, overflow: 'hidden', background: 'var(--mochi-surface)', flexShrink: 0 }}>
-          {album.artUrl
-            ? <img src={album.artUrl} alt={album.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40 }}>🎵</div>}
-        </div>
-        <div>
-          <Header content={album.title} />
-          <Subheader content={`${album.artist}${album.year ? ` · ${album.year}` : ''} · ${album.trackCount} tracks`} />
-          <div style={{ marginBottom: 8 }} />
-        </div>
-      </div>
-      <Divider />
-      <div style={{ marginBottom: 16 }} />
+      <DetailHero
+        title={album.title}
+        subtitle={`${album.artist}${album.year ? ` · ${album.year}` : ''} · ${album.trackCount} tracks`}
+        artUrl={album.artUrl}
+        fallbackIcon={<MdAlbum />}
+      />
+      <Divider style={{ marginTop: 12, marginBottom: 24 }} />
       <TrackList tracks={album.tracks ?? []} />
     </div>
   );

@@ -1,12 +1,12 @@
 /**
  * MusicKit singleton initialiser.
  *
- * IMPORTANT: Replace DEV_TOKEN below with your Apple Music developer token.
+ * IMPORTANT: put your Apple Music developer token in `.env.local` as VITE_MUSICKIT_DEV_TOKEN (never commit it).
  * Generate one at https://developer.apple.com/documentation/applemusicapi/generating_developer_tokens
  * Tokens are JWTs signed with your MusicKit private key and expire after at most 6 months.
  */
 
-const DEV_TOKEN = 'REPLACE_WITH_YOUR_DEVELOPER_TOKEN';
+const DEV_TOKEN: string = import.meta.env.VITE_MUSICKIT_DEV_TOKEN || 'REPLACE_WITH_YOUR_DEVELOPER_TOKEN';
 
 let _instance: MusicKit.MusicKitInstance | null = null;
 
@@ -27,6 +27,15 @@ export async function getMusicKit(): Promise<MusicKit.MusicKitInstance> {
   });
 
   return _instance;
+}
+
+export async function getStorefront(mk: MusicKit.MusicKitInstance): Promise<string> {
+  try {
+    const res = await mk.api.music('/v1/me/storefront') as { data: { data: Array<{ id: string }> } };
+    return res.data?.data?.[0]?.id ?? 'us';
+  } catch {
+    return 'us';
+  }
 }
 
 function waitForMusicKit(timeout = 10_000): Promise<void> {

@@ -13,7 +13,7 @@ html, body, #root {
 .jukie-shell {
   display: grid;
   grid-template-columns: 220px 1fr;
-  grid-template-rows: 1fr 80px;
+  grid-template-rows: 1fr auto;
   grid-template-areas:
     "nav  main"
     "nav  player";
@@ -24,5 +24,26 @@ html, body, #root {
 .jukie-main {
   grid-area: main;
   overflow-y: auto;
-  padding: 16px 0px 8px;
+}
+
+/* Below this, NavSidebar renders as a MochiSlidingMenu overlay drawer
+   instead of a grid participant, so it drops out of the grid entirely
+   rather than just shrinking. Matches the 768px breakpoint used for
+   RepanelStack's own narrowFitWidth. */
+@media (max-width: 768px) {
+  .jukie-shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "player";
+  }
+
+  /* Header/Subheader have no padding or style prop — customClasses only
+     reaches the inner content div, not the outer box that actually carries
+     the 32px padding — so this is the only way to shrink it for narrow
+     viewports without reimplementing the component. */
+  .mochi-header,
+  .mochi-subheader {
+    padding: 0 16px;
+  }
 }
