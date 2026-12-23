@@ -3,6 +3,7 @@ import { createOnyxPack } from '@duyojs/duyo/onyx';
 import { basePack, createRenderer, installPack, renderInto } from '@duyojs/duyo/react';
 import { createRemochiPack } from '@duyojs/duyo/remochi';
 
+import { connectToPyxis } from './pyxis/nowPlaying';
 import { viewKind } from './screens/common';
 import { bootServices, services, watch, type Services, type Skin } from './services';
 import './skins/onyx';
@@ -36,6 +37,7 @@ export function bootApp(container: Element, options: { onDiagnostic?: RuntimeOpt
   // The app's state lives in services, outside any view of the app, so switching views
   // loses none of it and playback carries on.
   bootServices(runtime);
+  connectToPyxis();
 
   const renderer = createRenderer(packs);
   let mounted: { unmount(): void } | undefined;

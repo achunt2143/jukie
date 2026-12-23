@@ -64,6 +64,12 @@ that view's spec uses, from the types `duyo-views` writes beside it. Rename a ha
 designs differ: the shell (Remochi slides panels over each other in a `RepanelStack`; Onyx shows one panel at a time with
 a Back control, and opens its narrow-window navigation as a modal popup), the controls, and the headers.
 
+## On Pyxis
+
+Where the Pyxis bridge (`window.pyxis`) is present, [`pyxis/nowPlaying.ts`](src/pyxis/nowPlaying.ts) tells
+`org.pyxis.media` what is playing and obeys its play, pause, skip and seek. The plan for Jukie as Pyxis's music app is
+[`docs/pyxis-music-plan.md`](../docs/pyxis-music-plan.md).
+
 ## The Remochi view looks like Pyxis
 
 The Remochi view follows the design of Pyxis's PIM apps (Notes, Contacts, Tasks), so it sits beside them. Jukie's layout
